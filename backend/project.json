@@ -1,0 +1,40 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "name": "backend",
+  "projectType": "application",
+  "sourceRoot": "backend/src",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "backend",
+        "command": "pnpm run nest:start:dev"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "backend",
+        "command": "pnpm run build:prod"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "backend",
+        "command": "pnpm run lint"
+      }
+    },
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "backend",
+        "command": "pnpm install"
+      }
+    }
+  },
+  "tags": [
+    "scope:backend",
+    "type:app"
+  ]
+}

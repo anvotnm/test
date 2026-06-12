@@ -1,0 +1,16 @@
+{
+  "name": "loyawin",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "nx": "nx",
+    "dev": "nx run-many -t dev --projects=backend,frontend --parallel=2",
+    "dev:backend": "nx run backend:dev",
+    "dev:frontend": "nx run frontend:dev",
+    "build": "nx run-many -t build --all",
+    "lint": "nx run-many -t lint --all"
+  },
+  "devDependencies": {
+    "nx": "^20.0.0"
+  }
+}
