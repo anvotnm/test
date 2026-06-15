@@ -39,6 +39,9 @@ npm run nx -- run backend:dev
 
 # Terminal B: Start Frontend
 npm run nx -- run frontend:dev
+
+# Terminal B: Start Admin
+npm run nx run admin:dev
 ```
 
 ## 📜 Nx Commands
