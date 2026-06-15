@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "scripts": {
     "nx": "nx",
-    "dev": "nx run-many -t dev --projects=backend,frontend --parallel=2",
+    "dev": "nx run-many -t dev --projects=backend,frontend,admin --parallel=3",
     "dev:backend": "nx run backend:dev",
     "dev:frontend": "nx run frontend:dev",
+    "dev:admin": "nx run admin:dev",
     "build": "nx run-many -t build --all",
     "lint": "nx run-many -t lint --all"
   },

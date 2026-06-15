@@ -1,0 +1,40 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "name": "admin",
+  "projectType": "application",
+  "sourceRoot": "admin/src",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "admin",
+        "command": "pnpm run dev"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "admin",
+        "command": "pnpm run build"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "admin",
+        "command": "pnpm run lint"
+      }
+    },
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "admin",
+        "command": "pnpm install"
+      }
+    }
+  },
+  "tags": [
+    "scope:admin",
+    "type:app"
+  ]
+}
