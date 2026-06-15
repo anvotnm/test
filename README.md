@@ -6,7 +6,7 @@ Welcome to the **Loyawin** project! This is a monorepo that manages the Backend,
 
 - **Backend**: NestJS, TypeORM, PostgreSQL.
 - **Frontend**: React 19, Vite, Tailwind CSS, TanStack Router (managed via Turborepo). Used to implement applications for **Staff** and **Customers**.
-- **Admin**: Next.js, Material UI (Vuexy Template). Used to implement the management dashboard for **Admins** and **Branches**.
+- **Admin**: Vue.js 3, Vuetify (Vuexy Template). Used to implement the management dashboard for **Admins** and **Branches**.
 
 ## 🚀 Getting Started
 
