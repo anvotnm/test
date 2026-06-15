@@ -33,8 +33,5 @@
       }
     }
   },
-  "tags": [
-    "scope:admin",
-    "type:app"
-  ]
+  "tags": ["scope:admin", "type:app"]
 }

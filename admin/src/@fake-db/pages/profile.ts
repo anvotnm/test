@@ -1,87 +1,103 @@
 // ** Mock Adapter
-import mock from 'src/@fake-db/mock'
+import mock from '@/@fake-db/mock'
 
 // ** Types
-import {
-  TeamsTabType,
-  ProfileTabType,
-  ProjectsTabType,
-  ProfileHeaderType,
-  ConnectionsTabType,
-  ProjectTableRowType
-} from 'src/@fake-db/types'
+import type {
+  ConnectionsTab,
+  ProfileHeader,
+  ProfileTab, ProjectTableRow, ProjectsTab, TeamsTab,
+} from '@/@fake-db/types'
+
+import avatar1 from '@images/avatars/avatar-1.png'
+import avatar15 from '@images/avatars/avatar-15.png'
+import avatar2 from '@images/avatars/avatar-2.png'
+import avatar3 from '@images/avatars/avatar-3.png'
+import avatar4 from '@images/avatars/avatar-4.png'
+import avatar5 from '@images/avatars/avatar-5.png'
+import avatar6 from '@images/avatars/avatar-6.png'
+import avatar7 from '@images/avatars/avatar-7.png'
+import avatar8 from '@images/avatars/avatar-8.png'
+import eventLabel from '@images/icons/project-icons/event.png'
+import figmaLabel from '@images/icons/project-icons/figma.png'
+import htmlLabel from '@images/icons/project-icons/html5.png'
+import reactLabel from '@images/icons/project-icons/react.png'
+import socialLabel from '@images/icons/project-icons/social.png'
+import supportLabel from '@images/icons/project-icons/support.png'
+import twitterLabel from '@images/icons/project-icons/twitter.png'
+import vueLabel from '@images/icons/project-icons/vue.png'
+import xdLabel from '@images/icons/project-icons/xd.png'
+import UserProfileHeaderBg from '@images/pages/user-profile-header-bg.png'
 
 interface DataType {
-  profileHeader: ProfileHeaderType
-  profile: ProfileTabType
-  teams: TeamsTabType[]
-  projects: ProjectsTabType[]
-  connections: ConnectionsTabType[]
+  profileHeader: ProfileHeader
+  profile: ProfileTab
+  teams: TeamsTab[]
+  projects: ProjectsTab[]
+  connections: ConnectionsTab[]
 }
 
 const data: DataType = {
   profileHeader: {
+    fullName: 'Belle Ferguson',
     location: 'Vatican City',
     joiningDate: 'April 2021',
-    fullName: 'Belle Ferguson',
     designation: 'UX Designer',
-    profileImg: '/images/avatars/14.png',
-    designationIcon: 'tabler:color-swatch',
-    coverImg: '/images/pages/profile-banner.png'
+    profileImg: avatar15,
+    coverImg: UserProfileHeaderBg,
   },
   profile: {
     about: [
-      { property: 'Full Name', value: 'John Doe', icon: 'tabler:user' },
-      { property: 'Status', value: 'active', icon: 'tabler:check' },
-      { property: 'Role', value: 'Developer', icon: 'tabler:crown' },
-      { property: 'Country', value: 'USA', icon: 'tabler:flag' },
-      { property: 'Language', value: 'English', icon: 'tabler:language' }
+      { property: 'Full Name', value: 'John Doe', icon: 'tabler-user' },
+      { property: 'Status', value: 'active', icon: 'tabler-check' },
+      { property: 'Role', value: 'Developer', icon: 'tabler-star' },
+      { property: 'Country', value: 'USA', icon: 'tabler-flag' },
+      { property: 'Language', value: 'English', icon: 'tabler-language' },
     ],
     contacts: [
-      { property: 'Contact', value: '(123) 456-7890', icon: 'tabler:phone-call' },
-      { property: 'Skype', value: 'john.doe', icon: 'tabler:brand-skype' },
-      { property: 'Email', value: 'john.doe@example.com', icon: 'tabler:mail' }
+      { property: 'Contact', value: '(123) 456-7890', icon: 'tabler-phone' },
+      { property: 'Skype', value: 'john.doe', icon: 'tabler-message' },
+      { property: 'Email', value: 'john.doe@example.com', icon: 'tabler-mail' },
     ],
     teams: [
-      { property: 'Backend Developer', value: '(126 Members)', icon: 'tabler:brand-github', color: 'primary' },
-      { property: 'React Developer', value: '(98 Members)', icon: 'tabler:brand-react', color: 'info' }
+      { property: 'Backend Developer', value: '(126 Members)', icon: 'tabler-brand-angular', color: 'error' },
+      { property: 'VueJS Developer', value: '(98 Members)', icon: 'tabler-brand-vue', color: 'success' },
     ],
     overview: [
-      { property: 'Task Compiled', value: '13.5k', icon: 'tabler:check' },
-      { property: 'Connections', value: '897', icon: 'tabler:users' },
-      { property: 'Projects Compiled', value: '146', icon: 'tabler:layout-grid' }
+      { property: 'Task Compiled', value: '13.5k', icon: 'tabler-check' },
+      { property: 'Connections', value: '897', icon: 'tabler-user' },
+      { property: 'Projects Compiled', value: '146', icon: 'tabler-layout-grid-add' },
     ],
     connections: [
       {
         isFriend: false,
         connections: '45',
         name: 'Cecilia Payne',
-        avatar: '/images/avatars/8.png'
+        avatar: avatar2,
       },
       {
         isFriend: true,
         connections: '1.32k',
         name: 'Curtis Fletcher',
-        avatar: '/images/avatars/3.png'
+        avatar: avatar3,
       },
       {
         isFriend: true,
         connections: '125',
         name: 'Alice Stone',
-        avatar: '/images/avatars/12.png'
+        avatar: avatar4,
       },
       {
         isFriend: false,
         connections: '456',
         name: 'Darrell Barnes',
-        avatar: '/images/avatars/7.png'
+        avatar: avatar5,
       },
       {
         isFriend: false,
         connections: '1.2k',
         name: 'Eugenia Moore',
-        avatar: '/images/avatars/6.png'
-      }
+        avatar: avatar8,
+      },
     ],
     teamsTech: [
       {
@@ -89,219 +105,218 @@ const data: DataType = {
         ChipColor: 'error',
         chipText: 'Developer',
         title: 'React Developers',
-        avatar: '/images/icons/project-icons/react-label.png'
+        avatar: reactLabel,
       },
       {
         members: 122,
         chipText: 'Support',
         ChipColor: 'primary',
         title: 'Support Team',
-        avatar: '/images/icons/project-icons/support-label.png'
+        avatar: supportLabel,
       },
       {
         members: 7,
         ChipColor: 'info',
         chipText: 'Designer',
         title: 'UI Designer',
-        avatar: '/images/icons/project-icons/figma-label.png'
+        avatar: figmaLabel,
       },
       {
         members: 289,
         ChipColor: 'error',
         chipText: 'Developer',
         title: 'Vue.js Developers',
-        avatar: '/images/icons/project-icons/vue-label.png'
+        avatar: vueLabel,
       },
       {
         members: 24,
         chipText: 'Marketing',
         ChipColor: 'secondary',
         title: 'Digital Marketing',
-        avatar: '/images/icons/project-icons/twitter-label.png'
-      }
-    ]
+        avatar: twitterLabel,
+      },
+    ],
   },
   teams: [
     {
       extraMembers: 25,
       title: 'React Developers',
-      avatar: '/images/icons/project-icons/react-label.png',
+      avatar: reactLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/1.png', name: 'Vinnie Mostowy' },
-        { avatar: '/images/avatars/2.png', name: 'Allen Rieske' },
-        { avatar: '/images/avatars/3.png', name: 'Julee Rossignol' },
-        { avatar: '/images/avatars/4.png', name: 'George Burrill' }
+        { avatar: avatar1, name: 'Vinnie Mostowy' },
+        { avatar: avatar2, name: 'Allen Rieske' },
+        { avatar: avatar3, name: 'Julee Rossignol' },
+        { avatar: avatar4, name: 'George Burrill' },
       ],
       description:
         'We don’t make assumptions about the rest of your technology stack, so you can develop new features in React.',
       chips: [
         {
           title: 'React',
-          color: 'primary'
+          color: 'primary',
         },
         {
           title: 'MUI',
-          color: 'info'
-        }
-      ]
+          color: 'info',
+        },
+      ],
     },
     {
       extraMembers: 15,
       title: 'Vue.js Dev Team',
-      avatar: '/images/icons/project-icons/vue-label.png',
+      avatar: vueLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/5.png', name: "Kaith D'souza" },
-        { avatar: '/images/avatars/6.png', name: 'John Doe' },
-        { avatar: '/images/avatars/7.png', name: 'Alan Walker' },
-        { avatar: '/images/avatars/8.png', name: 'Calvin Middleton' }
+        { avatar: avatar5, name: 'Kaith D\'souza' },
+        { avatar: avatar6, name: 'John Doe' },
+        { avatar: avatar7, name: 'Alan Walker' },
+        { avatar: avatar8, name: 'Calvin Middleton' },
       ],
       description:
         'The development of Vue and its ecosystem is guided by an international team, some of whom have chosen to be featured below.',
       chips: [
         {
           title: 'Vuejs',
-          color: 'success'
+          color: 'success',
         },
         {
           color: 'error',
-          title: 'Developer'
-        }
-      ]
+          title: 'Developer',
+        },
+      ],
     },
     {
       extraMembers: 55,
       title: 'Creative Designers',
-      avatar: '/images/icons/project-icons/xd-label.png',
+      avatar: xdLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/9.png', name: 'Jimmy Ressula' },
-        { avatar: '/images/avatars/10.png', name: 'Kristi Lawker' },
-        { avatar: '/images/avatars/11.png', name: 'Danny Paul' },
-        { avatar: '/images/avatars/12.png', name: 'Alicia Littleton' }
+        { avatar: avatar1, name: 'Jimmy Ressula' },
+        { avatar: avatar2, name: 'Kristi Lawker' },
+        { avatar: avatar3, name: 'Danny Paul' },
+        { avatar: avatar4, name: 'Alicia Littleton' },
       ],
       description:
         'A design or product team is more than just the people on it. A team includes the people, the roles they play.',
       chips: [
         {
           title: 'Sketch',
-          color: 'warning'
+          color: 'warning',
         },
         {
           title: 'XD',
-          color: 'error'
-        }
-      ]
+          color: 'error',
+        },
+      ],
     },
     {
       extraMembers: 35,
       title: 'Support Team',
-      avatar: '/images/icons/project-icons/support-label.png',
+      avatar: supportLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/5.png', name: 'Andrew Tye' },
-        { avatar: '/images/avatars/12.png', name: 'Rishi Swaat' },
-        { avatar: '/images/avatars/7.png', name: 'Rossie Kim' },
-        { avatar: '/images/avatars/8.png', name: 'Mary Hunter' }
+        { avatar: avatar5, name: 'Andrew Tye' },
+        { avatar: avatar6, name: 'Rishi Swaat' },
+        { avatar: avatar7, name: 'Rossie Kim' },
+        { avatar: avatar8, name: 'Mary Hunter' },
       ],
       description:
         'Support your team. Your customer support team is fielding the good, the bad, and the ugly day in and day out.',
       chips: [
         {
           color: 'info',
-          title: 'Zendesk'
-        }
-      ]
+          title: 'Zendesk',
+        },
+      ],
     },
     {
       extraMembers: 19,
       title: 'Digital Marketing',
-      avatar: '/images/icons/project-icons/social-label.png',
+      avatar: socialLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/13.png', name: 'Kim Merchent' },
-        { avatar: '/images/avatars/12.png', name: "Sam D'souza" },
-        { avatar: '/images/avatars/11.png', name: 'Nurvi Karlos' },
-        { avatar: '/images/avatars/10.png', name: 'Margorie Whitmire' }
+        { avatar: avatar1, name: 'Kim Merchent' },
+        { avatar: avatar2, name: 'Sam D\'souza' },
+        { avatar: avatar3, name: 'Nurvi Karlos' },
+        { avatar: avatar4, name: 'Margorie Whitmire' },
       ],
       description:
         'Digital marketing refers to advertising delivered through digital channels such as search engines, websites…',
       chips: [
         {
           color: 'primary',
-          title: 'Twitter'
+          title: 'Twitter',
         },
         {
           title: 'Email',
-          color: 'success'
-        }
-      ]
+          color: 'success',
+        },
+      ],
     },
     {
       title: 'Event',
       extraMembers: 55,
-      avatar: '/images/icons/project-icons/event-label.png',
+      avatar: eventLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/6.png', name: 'Vinnie Mostowy' },
-        { avatar: '/images/avatars/5.png', name: 'Allen Rieske' },
-        { avatar: '/images/avatars/4.png', name: 'Julee Rossignol' },
-        { avatar: '/images/avatars/7.png', name: 'Daniel Long' }
+        { avatar: avatar5, name: 'Vinnie Mostowy' },
+        { avatar: avatar6, name: 'Allen Rieske' },
+        { avatar: avatar7, name: 'Julee Rossignol' },
+        { avatar: avatar8, name: 'Daniel Long' },
       ],
       description:
         'Event is defined as a particular contest which is part of a program of contests. An example of an event is the long…',
       chips: [
         {
           title: 'Hubilo',
-          color: 'success'
-        }
-      ]
+          color: 'success',
+        },
+      ],
     },
     {
       extraMembers: 45,
       title: 'Figma Resources',
-      avatar: '/images/icons/project-icons/figma-label.png',
+      avatar: figmaLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/8.png', name: 'Andrew Mostowy' },
-        { avatar: '/images/avatars/1.png', name: 'Micky Ressula' },
-        { avatar: '/images/avatars/3.png', name: 'Michel Pal' },
-        { avatar: '/images/avatars/12.png', name: 'Herman Lockard' }
+        { avatar: avatar1, name: 'Andrew Mostowy' },
+        { avatar: avatar2, name: 'Micky Ressula' },
+        { avatar: avatar3, name: 'Michel Pal' },
+        { avatar: avatar4, name: 'Herman Lockard' },
       ],
       description:
         'Explore, install, use, and remix thousands of plugins and files published to the Figma Community by designers and developers.',
       chips: [
         {
           title: 'UI/UX',
-          color: 'success'
+          color: 'success',
         },
         {
           title: 'Figma',
-          color: 'secondary'
-        }
-      ]
+          color: 'secondary',
+        },
+      ],
     },
     {
       extraMembers: 50,
       title: 'Only Beginners',
-      avatar: '/images/icons/project-icons/html-label.png',
+      avatar: htmlLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/11.png', name: 'Kim Karlos' },
-        { avatar: '/images/avatars/10.png', name: 'Katy Turner' },
-        { avatar: '/images/avatars/9.png', name: 'Peter Adward' },
-        { avatar: '/images/avatars/6.png', name: 'Leona Miller' }
+        { avatar: avatar5, name: 'Kim Karlos' },
+        { avatar: avatar6, name: 'Katy Turner' },
+        { avatar: avatar7, name: 'Peter Adward' },
+        { avatar: avatar8, name: 'Leona Miller' },
       ],
       description:
         'Learn the basics of how websites work, front-end vs back-end, and using a code editor. Learn basic HTML, CSS, and…',
       chips: [
         {
           title: 'CSS',
-          color: 'info'
+          color: 'info',
         },
         {
           title: 'HTML',
-          color: 'warning'
-        }
-      ]
-    }
+          color: 'warning',
+        },
+      ],
+    },
   ],
   projects: [
     {
-      members: 28,
       daysLeft: 28,
       comments: 15,
       totalTask: 344,
@@ -313,18 +328,18 @@ const data: DataType = {
       chipColor: 'success',
       startDate: '14/2/21',
       budgetSpent: '$24.8k',
+      members: '280 members',
       title: 'Social Banners',
       client: 'Christian Jimenez',
-      avatar: '/images/icons/project-icons/social-label.png',
+      avatar: socialLabel,
       description: 'We are Consulting, Software Development and Web Development Services.',
       avatarGroup: [
-        { avatar: '/images/avatars/11.png', name: 'Vinnie Mostowy' },
-        { avatar: '/images/avatars/2.png', name: 'Allen Rieske' },
-        { avatar: '/images/avatars/3.png', name: 'Julee Rossignol' }
-      ]
+        { avatar: avatar1, name: 'Vinnie Mostowy' },
+        { avatar: avatar2, name: 'Allen Rieske' },
+        { avatar: avatar3, name: 'Julee Rossignol' },
+      ],
     },
     {
-      members: 12,
       daysLeft: 15,
       comments: 236,
       totalTask: 90,
@@ -336,18 +351,18 @@ const data: DataType = {
       budgetSpent: '$2.4k',
       chipColor: 'warning',
       startDate: '18/8/21',
+      members: '1.1k members',
       title: 'Admin Template',
       client: 'Jeffrey Phillips',
-      avatar: '/images/icons/project-icons/react-label.png',
+      avatar: reactLabel,
       avatarGroup: [
-        { avatar: '/images/avatars/4.png', name: "Kaith D'souza" },
-        { avatar: '/images/avatars/5.png', name: 'John Doe' },
-        { avatar: '/images/avatars/6.png', name: 'Alan Walker' }
+        { avatar: avatar4, name: 'Kaith D\'souza' },
+        { avatar: avatar5, name: 'John Doe' },
+        { avatar: avatar6, name: 'Alan Walker' },
       ],
-      description: "Time is our most valuable asset, that's why we want to help you save it by creating…"
+      description: 'Time is our most valuable asset, that\'s why we want to help you save it by creating…',
     },
     {
-      members: 23,
       daysLeft: 45,
       comments: 98,
       budget: '$420',
@@ -360,17 +375,17 @@ const data: DataType = {
       deadline: '8/10/21',
       title: 'App Design',
       startDate: '24/7/21',
+      members: '458 members',
       client: 'Ricky McDonald',
-      avatar: '/images/icons/project-icons/vue-label.png',
+      avatar: vueLabel,
       description: 'App design combines the user interface (UI) and user experience (UX).',
       avatarGroup: [
-        { avatar: '/images/avatars/7.png', name: 'Jimmy Ressula' },
-        { avatar: '/images/avatars/8.png', name: 'Kristi Lawker' },
-        { avatar: '/images/avatars/9.png', name: 'Danny Paul' }
-      ]
+        { avatar: avatar7, name: 'Jimmy Ressula' },
+        { avatar: avatar8, name: 'Kristi Lawker' },
+        { avatar: avatar1, name: 'Danny Paul' },
+      ],
     },
     {
-      members: 62,
       comments: 120,
       daysLeft: 126,
       totalTask: 420,
@@ -382,19 +397,19 @@ const data: DataType = {
       budgetSpent: '$8.5k',
       chipColor: 'warning',
       startDate: '10/2/19',
+      members: '137 members',
       client: 'Hulda Wright',
       title: 'Create Website',
-      avatar: '/images/icons/project-icons/html-label.png',
+      avatar: htmlLabel,
       description: 'Your domain name should reflect your products or services so that your...',
       avatarGroup: [
-        { avatar: '/images/avatars/10.png', name: 'Andrew Tye' },
-        { avatar: '/images/avatars/11.png', name: 'Rishi Swaat' },
-        { avatar: '/images/avatars/12.png', name: 'Rossie Kim' }
-      ]
+        { avatar: avatar2, name: 'Andrew Tye' },
+        { avatar: avatar3, name: 'Rishi Swaat' },
+        { avatar: avatar4, name: 'Rossie Kim' },
+      ],
     },
     {
       daysLeft: 5,
-      members: 98,
       comments: 20,
       totalTask: 285,
       tasks: '29/285',
@@ -404,22 +419,22 @@ const data: DataType = {
       completedTask: 100,
       deadline: '25/12/21',
       startDate: '12/12/20',
+      members: '82 members',
       budgetSpent: '$52.7k',
       client: 'Jerry Greene',
       title: 'Figma Dashboard',
-      avatar: '/images/icons/project-icons/figma-label.png',
+      avatar: figmaLabel,
       description: 'Use this template to organize your design project. Some of the key features are…',
       avatarGroup: [
-        { avatar: '/images/avatars/12.png', name: 'Kim Merchent' },
-        { avatar: '/images/avatars/6.png', name: "Sam D'souza" },
-        { avatar: '/images/avatars/4.png', name: 'Nurvi Karlos' }
-      ]
+        { avatar: avatar5, name: 'Kim Merchent' },
+        { avatar: avatar6, name: 'Sam D\'souza' },
+        { avatar: avatar7, name: 'Nurvi Karlos' },
+      ],
     },
     {
       daysLeft: 4,
       comments: 16,
       budget: '$655',
-      members: 23,
       totalTask: 290,
       tasks: '29/290',
       hours: '580/445',
@@ -429,15 +444,16 @@ const data: DataType = {
       deadline: '02/11/21',
       startDate: '17/8/21',
       title: 'Logo Design',
+      members: '16 members',
       client: 'Olive Strickland',
-      avatar: '/images/icons/project-icons/xd-label.png',
+      avatar: xdLabel,
       description: 'Premium logo designs created by top logo designers. Create the branding of business.',
       avatarGroup: [
-        { avatar: '/images/avatars/8.png', name: 'Kim Karlos' },
-        { avatar: '/images/avatars/11.png', name: 'Katy Turner' },
-        { avatar: '/images/avatars/2.png', name: 'Peter Adward' }
-      ]
-    }
+        { avatar: avatar8, name: 'Kim Karlos' },
+        { avatar: avatar1, name: 'Katy Turner' },
+        { avatar: avatar2, name: 'Peter Adward' },
+      ],
+    },
   ],
   connections: [
     {
@@ -447,17 +463,17 @@ const data: DataType = {
       connections: '129',
       name: 'Mark Gilbert',
       designation: 'UI Designer',
-      avatar: '/images/avatars/11.png',
+      avatar: avatar1,
       chips: [
         {
           title: 'Figma',
-          color: 'secondary'
+          color: 'secondary',
         },
         {
           title: 'Sketch',
-          color: 'warning'
-        }
-      ]
+          color: 'warning',
+        },
+      ],
     },
     {
       tasks: '2.31k',
@@ -466,17 +482,17 @@ const data: DataType = {
       connections: '1.28k',
       name: 'Eugenia Parsons',
       designation: 'Developer',
-      avatar: '/images/avatars/12.png',
+      avatar: avatar2,
       chips: [
         {
           color: 'error',
-          title: 'Angular'
+          title: 'Angular',
         },
         {
           color: 'info',
-          title: 'React'
-        }
-      ]
+          title: 'React',
+        },
+      ],
     },
     {
       tasks: '1.25k',
@@ -485,17 +501,17 @@ const data: DataType = {
       connections: '890',
       name: 'Francis Byrd',
       designation: 'Developer',
-      avatar: '/images/avatars/7.png',
+      avatar: avatar3,
       chips: [
         {
           title: 'HTML',
-          color: 'primary'
+          color: 'primary',
         },
         {
           color: 'info',
-          title: 'React'
-        }
-      ]
+          title: 'React',
+        },
+      ],
     },
     {
       tasks: '12.4k',
@@ -504,21 +520,21 @@ const data: DataType = {
       connections: '890',
       name: 'Leon Lucas',
       designation: 'UI/UX Designer',
-      avatar: '/images/avatars/8.png',
+      avatar: avatar4,
       chips: [
         {
           title: 'Figma',
-          color: 'secondary'
+          color: 'secondary',
         },
         {
           title: 'Sketch',
-          color: 'warning'
+          color: 'warning',
         },
         {
           color: 'primary',
-          title: 'Photoshop'
-        }
-      ]
+          title: 'Photoshop',
+        },
+      ],
     },
     {
       tasks: '23.8k',
@@ -527,21 +543,21 @@ const data: DataType = {
       connections: '2.14k',
       name: 'Jayden Rogers',
       designation: 'Full Stack Developer',
-      avatar: '/images/avatars/5.png',
+      avatar: avatar5,
       chips: [
         {
           color: 'info',
-          title: 'React'
+          title: 'React',
         },
         {
           title: 'HTML',
-          color: 'warning'
+          color: 'warning',
         },
         {
           color: 'success',
-          title: 'Node.js'
-        }
-      ]
+          title: 'Node.js',
+        },
+      ],
     },
     {
       tasks: '1.28k',
@@ -550,22 +566,22 @@ const data: DataType = {
       designation: 'SEO',
       connections: '1.27k',
       name: 'Jeanette Powell',
-      avatar: '/images/avatars/6.png',
+      avatar: avatar6,
       chips: [
         {
           title: 'Analysis',
-          color: 'secondary'
+          color: 'secondary',
         },
         {
           color: 'success',
-          title: 'Writing'
-        }
-      ]
-    }
-  ]
+          title: 'Writing',
+        },
+      ],
+    },
+  ],
 }
 
-const projectTable: ProjectTableRowType[] = [
+const projectTable: ProjectTableRow[] = [
   {
     id: 1,
     status: 38,
@@ -573,7 +589,7 @@ const projectTable: ProjectTableRowType[] = [
     name: 'Website SEO',
     date: '10 may 2021',
     avatarColor: 'success',
-    avatarGroup: ['/images/avatars/1.png', '/images/avatars/4.png', '/images/avatars/3.png', '/images/avatars/2.png']
+    avatarGroup: [avatar1, avatar2, avatar3, avatar4],
   },
   {
     id: 2,
@@ -581,8 +597,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Owen',
     date: '03 Jan 2021',
     name: 'Social Banners',
-    avatar: '/images/icons/project-icons/social-label.png',
-    avatarGroup: ['/images/avatars/5.png', '/images/avatars/6.png']
+    avatar: socialLabel,
+    avatarGroup: [avatar5, avatar6],
   },
   {
     id: 3,
@@ -591,7 +607,7 @@ const projectTable: ProjectTableRowType[] = [
     date: '12 Aug 2021',
     name: 'Logo Designs',
     avatar: '/images/icons/project-icons/sketch-label.png',
-    avatarGroup: ['/images/avatars/2.png', '/images/avatars/1.png', '/images/avatars/7.png', '/images/avatars/8.png']
+    avatarGroup: [avatar7, avatar8, avatar1, avatar2],
   },
   {
     id: 4,
@@ -600,7 +616,7 @@ const projectTable: ProjectTableRowType[] = [
     date: '19 Apr 2021',
     name: 'IOS App Design',
     avatar: '/images/icons/project-icons/sketch-label.png',
-    avatarGroup: ['/images/avatars/5.png', '/images/avatars/3.png', '/images/avatars/6.png', '/images/avatars/7.png']
+    avatarGroup: [avatar3, avatar4, avatar5, avatar6],
   },
   {
     id: 5,
@@ -608,8 +624,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Harmonia',
     date: '08 Apr 2021',
     name: 'Figma Dashboards',
-    avatar: '/images/icons/project-icons/figma-label.png',
-    avatarGroup: ['/images/avatars/7.png', '/images/avatars/6.png', '/images/avatars/8.png']
+    avatar: figmaLabel,
+    avatarGroup: [avatar7, avatar8, avatar1],
   },
   {
     id: 6,
@@ -617,8 +633,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Allyson',
     date: '29 Sept 2021',
     name: 'Crypto Admin',
-    avatar: '/images/icons/project-icons/html-label.png',
-    avatarGroup: ['/images/avatars/2.png', '/images/avatars/5.png']
+    avatar: htmlLabel,
+    avatarGroup: [avatar2, avatar3, avatar4, avatar5],
   },
   {
     id: 7,
@@ -626,8 +642,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Georgie',
     date: '20 Mar 2021',
     name: 'Create Website',
-    avatar: '/images/icons/project-icons/react-label.png',
-    avatarGroup: ['/images/avatars/3.png', '/images/avatars/1.png', '/images/avatars/6.png']
+    avatar: reactLabel,
+    avatarGroup: [avatar6, avatar7, avatar8, avatar1],
   },
   {
     id: 8,
@@ -635,8 +651,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Fred',
     date: '09 Feb 2021',
     name: 'App Design',
-    avatar: '/images/icons/project-icons/xd-label.png',
-    avatarGroup: ['/images/avatars/7.png', '/images/avatars/6.png']
+    avatar: xdLabel,
+    avatarGroup: [avatar2, avatar3, avatar4, avatar5],
   },
   {
     id: 9,
@@ -644,8 +660,8 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Richardo',
     date: '17 June 2021',
     name: 'Angular APIs',
-    avatar: '/images/icons/project-icons/figma-label.png',
-    avatarGroup: ['/images/avatars/5.png', '/images/avatars/8.png', '/images/avatars/1.png']
+    avatar: figmaLabel,
+    avatarGroup: [avatar6, avatar7, avatar8, avatar1],
   },
   {
     id: 10,
@@ -653,16 +669,15 @@ const projectTable: ProjectTableRowType[] = [
     leader: 'Genevra',
     date: '06 Oct 2021',
     name: 'Admin Template',
-    avatar: '/images/icons/project-icons/vue-label.png',
-    avatarGroup: ['/images/avatars/2.png', '/images/avatars/3.png', '/images/avatars/4.png', '/images/avatars/5.png']
-  }
+    avatar: vueLabel,
+    avatarGroup: [avatar2, avatar3, avatar4, avatar5],
+  },
 ]
 
 mock.onGet('/pages/profile').reply(config => {
   const { tab = '' } = config.params ?? ''
 
-  // @ts-ignore
-  return [200, data[tab]]
+  return [200, data[tab as keyof typeof data]]
 })
 
 mock.onGet('/pages/profile-header').reply(() => {
@@ -672,11 +687,12 @@ mock.onGet('/pages/profile-header').reply(() => {
 mock.onGet('/pages/profile-table').reply(config => {
   const { q = '' } = config.params ?? ''
   const queryLowered = q.toLowerCase()
+
   const filteredData = projectTable.filter(row => {
     return (
-      row.name.toLowerCase().includes(queryLowered) ||
-      row.date.toLowerCase().includes(queryLowered) ||
-      row.leader.toLowerCase().includes(queryLowered)
+      row.name.toLowerCase().includes(queryLowered)
+      || row.date.toLowerCase().includes(queryLowered)
+      || row.leader.toLowerCase().includes(queryLowered)
     )
   })
 
